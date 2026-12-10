@@ -360,6 +360,11 @@ impl RtcExt for RTC {
     }
 }
 
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the RTC output pin",
+    label = "not an RTC output pin",
+    note = "the RTC output is on PA4 or PC13, passed in their reset mode (`DefaultMode`)"
+)]
 pub trait RtcOutputPin {
     fn setup(&self);
     fn channel(&self) -> bool;

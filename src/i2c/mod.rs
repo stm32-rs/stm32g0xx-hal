@@ -93,12 +93,22 @@ impl Instance for crate::stm32::I2C1 {}
 impl Instance for crate::stm32::I2C2 {}
 
 /// I2C SDA pin
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the SDA pin of `{I2C}`",
+    label = "not an SDA pin of `{I2C}`",
+    note = "I2C pins must be open-drain outputs (`into_open_drain_output()`); the pins that can be SDA are the `SDAPin` impls in `stm32g0xx_hal::i2c`"
+)]
 pub trait SDAPin<I2C> {
     fn setup(&self);
     fn release(self) -> Self;
 }
 
 /// I2C SCL pin
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the SCL pin of `{I2C}`",
+    label = "not an SCL pin of `{I2C}`",
+    note = "I2C pins must be open-drain outputs (`into_open_drain_output()`); the pins that can be SCL are the `SCLPin` impls in `stm32g0xx_hal::i2c`"
+)]
 pub trait SCLPin<I2C> {
     fn setup(&self);
     fn release(self) -> Self;

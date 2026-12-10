@@ -77,16 +77,31 @@ pub trait Pins<SPI> {
     fn release(self) -> Self;
 }
 
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the SCK pin of `{SPI}`",
+    label = "not an SCK pin of `{SPI}`",
+    note = "SPI pins are passed in their reset mode (`DefaultMode`); the pins that can be SCK are the `PinSck` impls in `stm32g0xx_hal::spi`; pass `NoSck` for none"
+)]
 pub trait PinSck<SPI> {
     fn setup(&self);
     fn release(self) -> Self;
 }
 
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the MISO pin of `{SPI}`",
+    label = "not a MISO pin of `{SPI}`",
+    note = "SPI pins are passed in their reset mode (`DefaultMode`); the pins that can be MISO are the `PinMiso` impls in `stm32g0xx_hal::spi`; pass `NoMiso` for none"
+)]
 pub trait PinMiso<SPI> {
     fn setup(&self);
     fn release(self) -> Self;
 }
 
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the MOSI pin of `{SPI}`",
+    label = "not a MOSI pin of `{SPI}`",
+    note = "SPI pins are passed in their reset mode (`DefaultMode`); the pins that can be MOSI are the `PinMosi` impls in `stm32g0xx_hal::spi`; pass `NoMosi` for none"
+)]
 pub trait PinMosi<SPI> {
     fn setup(&self);
     fn release(self) -> Self;

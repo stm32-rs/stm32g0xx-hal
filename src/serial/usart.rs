@@ -93,12 +93,22 @@ pub struct Serial<USART, Config> {
 }
 
 // Serial TX pin
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the TX pin of `{USART}`",
+    label = "not a TX pin of `{USART}`",
+    note = "the pins that can, with their alternate functions, are the `TxPin` impls in `stm32g0xx_hal::serial`; pass `NoTx` for no TX pin"
+)]
 pub trait TxPin<USART> {
     fn setup(&self);
     fn release(self) -> Self;
 }
 
 // Serial RX pin
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the RX pin of `{USART}`",
+    label = "not an RX pin of `{USART}`",
+    note = "the pins that can, with their alternate functions, are the `RxPin` impls in `stm32g0xx_hal::serial`; pass `NoRx` for no RX pin"
+)]
 pub trait RxPin<USART> {
     fn setup(&self);
     fn release(self) -> Self;
@@ -124,6 +134,11 @@ impl<USART> RxPin<USART> for NoRx {
 }
 
 // Driver enable pin
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the driver enable (DE) pin of `{USART}`",
+    label = "not a DE pin of `{USART}`",
+    note = "the pins that can, with their alternate functions, are the `DriverEnablePin` impls in `stm32g0xx_hal::serial`"
+)]
 pub trait DriverEnablePin<USART> {
     fn setup(&self);
     fn release(self) -> Self;

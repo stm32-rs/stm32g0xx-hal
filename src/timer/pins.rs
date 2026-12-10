@@ -3,6 +3,11 @@ use crate::gpio::{AltFunction, DefaultMode};
 use crate::stm32::*;
 use crate::timer::*;
 
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as a channel pin of `{TIM}`",
+    label = "not a channel pin of `{TIM}` (in this GPIO mode)",
+    note = "the pins, GPIO modes and channels that work are the `timer_pins!` tables in `stm32g0xx_hal::timer::pins`"
+)]
 pub trait TimerPin<TIM> {
     type Channel;
 

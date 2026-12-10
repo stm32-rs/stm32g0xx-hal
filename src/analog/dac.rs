@@ -57,6 +57,11 @@ pub struct Channel2<ED> {
 }
 
 /// Trait for GPIO pins that can be converted to DAC output pins
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as DAC output pin(s)",
+    label = "not a DAC output",
+    note = "the DAC outputs are PA4 (channel 1), PA5 (channel 2) or `(PA4, PA5)`, passed in their reset mode (`DefaultMode`)"
+)]
 pub trait Pins<DAC> {
     type Output;
 }
