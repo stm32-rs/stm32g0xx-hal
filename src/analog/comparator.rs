@@ -522,6 +522,11 @@ impl ComparatorSplit for COMP {
     }
 }
 
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` can't be used as the output pin of `{COMP}`",
+    label = "not an output pin of `{COMP}`",
+    note = "comparator outputs are push-pull or open-drain output pins; the ones that work are the `OutputPin` impls in `stm32g0xx_hal::analog::comparator`"
+)]
 pub trait OutputPin<COMP> {
     fn setup(&self);
     fn release(self) -> Self;
